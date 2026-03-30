@@ -100,4 +100,198 @@
 
         .nav-item.active {
             background: linear-gradient(90deg, rgba(58, 123, 213, 0.2), transparent);
-            border-left: 4px solid var
+            border-left: 4px solid var(--primary);
+            color: white;
+        }
+
+        /* 3. 右方內容區 */
+        main {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .content-section {
+            display: none; /* 預設隱藏 */
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            max-width: 800px;
+        }
+
+        h2 { margin-bottom: 20px; color: var(--primary); }
+        p { line-height: 1.8; color: #cbd5e1; margin-bottom: 15px; }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .btn-link:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(58, 123, 213, 0.4); }
+
+        /* 點擊提示 */
+        .tip-trigger {
+            cursor: help;
+            color: var(--primary);
+            text-decoration: underline dotted;
+        }
+
+        /* 彈出視窗 Style */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid var(--primary);
+        }
+
+        .modal-close {
+            margin-top: 20px;
+            padding: 8px 20px;
+            cursor: pointer;
+            background: var(--primary);
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* 反思清單樣式 */
+        .reflect-list { list-style: none; }
+        .reflect-list li {
+            background: rgba(255,255,255,0.03);
+            margin-bottom: 10px;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 3px solid var(--secondary);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1 class="animate__animated animate__fadeInLeft">114-2 高三科技應用專題作品集 - 31117 林哲安</h1>
+    </header>
+
+    <div class="main-container">
+        <nav>
+            <div class="nav-item active" onclick="showSection('welcome')">探索起點</div>
+            <div class="nav-item" onclick="showSection('game')">網頁遊戲：釣魚</div>
+            <div class="nav-item" onclick="showSection('3d')">3D 作品：橡皮擦</div>
+            <div class="nav-item" onclick="showSection('reflection')">學習反思與總結</div>
+        </nav>
+
+        <main>
+            <section id="welcome" class="content-section active">
+                <div class="card">
+                    <h2>歡迎來到數位轉型實驗室</h2>
+                    <p>在這裡，我將科技轉化為實體，從 AI 生成到 3D 建模，見證一段關於解決問題與創造可能的旅程。</p>
+                    <p>請點擊左側選單，查看我的專題成果。</p>
+                </div>
+            </section>
+
+            <section id="game" class="content-section">
+                <div class="card">
+                    <h2>網頁遊戲：釣魚</h2>
+                    <p><strong>作品描述：</strong> 一款透過 AI 輔助開發的輕量化互動網頁遊戲。</p>
+                    <p><strong>創作心得：</strong> 我覺得用 <span class="tip-trigger" onclick="showTip('AI Studio 是一套強大的生成式工具，能大幅縮短開發除錯的時間。')">AI 做網頁小遊戲</span> 真的非常方便，之前還要慢慢地打程式碼跟除錯，現在不用了，我只需要把我的想法跟 AI 說，他就會依照我的想法生成出我要做的東西！</p>
+                    <a href="https://andrewlin0503.github.io/game/ai_studio_code.html" target="_blank" class="btn-link">進入釣魚遊戲</a>
+                </div>
+            </section>
+
+            <section id="3d" class="content-section">
+                <div class="card">
+                    <h2>3D 作品：橡皮擦</h2>
+                    <p><strong>作品介紹：</strong> 一個基於數位建模技術創作的橡皮擦物件。</p>
+                    <p><strong>創作心得：</strong> 今天的課程很特別，也是我第一次使用這個程式，雖然後來 <span class="tip-trigger" onclick="showTip('雖然渲染過程遇到挑戰，但失敗的經驗反而讓我對建模邏輯更深刻！')">沒有成功</span>，但我覺得特別有趣！</p>
+                    <a href="https://andrewlin0503.github.io/3D/" target="_blank" class="btn-link">查看 3D 成果</a>
+                </div>
+            </section>
+
+            <section id="reflection" class="content-section">
+                <div class="card">
+                    <h2>學習反思與總結</h2>
+                    <p>這門課程橫跨了四個核心技術領域：</p>
+                    <ul class="reflect-list">
+                        <li>1. 使用 Monster Mash 及 Polycam 製作 3D 物件</li>
+                        <li>2. 使用 Google AI Studio 生成網頁遊戲</li>
+                        <li>3. 使用 GitHub 上傳網頁</li>
+                        <li>4. 使用 Gemini 生成學習成果網站首頁</li>
+                    </ul>
+                    <p>其中，製作 3D 物件的過程充滿樂趣，而 Google AI Studio 生成網頁遊戲的高效率令我印象深刻。</p>
+                    <p>我覺得最難的是 <span class="tip-trigger" onclick="showTip('GitHub 的 Git 指令與分支概念一開始很瑣碎，但學會後非常有成就感！')">網頁上傳到 GitHub</span> 的過程，雖然過程很瑣碎且碰到了許多難關，但還好最後一一解決，也得到了滿滿的成就感。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="tipModal" class="modal">
+        <div class="modal-content">
+            <p id="tipText"></p>
+            <button class="modal-close" onclick="closeTip()">了解！</button>
+        </div>
+    </div>
+
+    <script>
+        function showSection(id) {
+            // 切換選單狀態
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+                if(item.innerText.includes(id === 'game' ? '釣魚' : id === '3d' ? '3D' : id === 'reflection' ? '反思' : '探索')) {
+                    item.classList.add('active');
+                }
+            });
+
+            // 切換內容顯示
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            document.getElementById(id).classList.add('active');
+        }
+
+        // 互動彈窗功能
+        function showTip(text) {
+            document.getElementById('tipText').innerText = text;
+            document.getElementById('tipModal').style.display = 'flex';
+        }
+
+        function closeTip() {
+            document.getElementById('tipModal').style.display = 'none';
+        }
+
+        // 點擊 Modal 外圍也可關閉
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('tipModal')) {
+                closeTip();
+            }
+        }
+    </script>
+</body>
+</html>
